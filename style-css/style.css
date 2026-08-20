@@ -1,0 +1,197 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body{
+  font-family: 'Raleway', sans-serif;
+  background-color:hsl(229, 57%, 11%);
+  background-image:url(images/bg-desktop.png);
+  background-repeat:no-repeat;
+  background-position:bottom;
+  background-size: 100% 50vh;
+  background-position: bottom;
+  font-size: 10px;
+  min-height: 100vh;
+  justify-content: center;
+  display: flex;
+  padding: 20px 0;
+  align-items: center;
+}
+.container {
+  display: flex;
+  align-items: flex-end; /* Aligne la carte droite sur le bas de la première */
+  gap: 30px;            /* Espace entre les deux cartes */
+}
+.box-bluenight{
+  background-color:hsl(228, 56%, 26%);
+  padding: 20px;
+  border-radius: 10px;
+  width: 300px;
+  border-top-right-radius: 20% 50%; 
+}
+.box-icons {
+  display: flex;
+  align-items: center;
+  gap: 16px; 
+  margin-top: 30px;
+}
+.icon-box {
+  background-color: hsl(229, 57%, 11%);
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.storage-card{
+  background-color:hsl(228, 56%, 26%);
+  padding: 20px;
+  border-radius: 10px;
+  width: 300px;
+  position: relative;
+}
+
+.storage-info {
+  color: hsl(243, 100%, 93%); /* Couleur de texte claire */
+  font-family: 'Raleway', sans-serif;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.storage-info span {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+
+.progress-bar {
+  background-color: hsl(229, 57%, 11%); /* Fond bleu très foncé */
+  height: 16px;
+  border-radius: 10px;
+  padding: 3px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.progress-fill {
+  background: linear-gradient(to right, hsl(6, 100%, 80%), hsl(335, 100%, 65%));
+  height: 100%;
+  width: 81.5%; 
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 2px;
+  box-sizing: border-box;
+}
+
+.progress-dot {
+  width: 10px;
+  height: 10px;
+  background-color: #ffffff;
+  border-radius: 50%;
+}
+
+.progress-labels {
+  display: flex;
+  justify-content: space-between; 
+  margin-top: 8px;
+  color: hsl(243, 100%, 93%);
+  font-size: 12px;
+  font-weight: 700;
+}
+.left-bubble {
+  position: absolute;
+  top: -48px;       
+  right: 40px;       
+  
+  background-color: #ffffff;
+  padding: 12px 24px;
+  border-radius: 10px;
+  
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Style des textes dans la bulle */
+.left-bubble .number {
+  font-size: 32px;
+  font-weight: 700;
+  color: hsl(229, 57%, 11%);
+}
+
+.left-bubble .text {
+  font-size: 12px;
+  font-weight: 700;
+  color: hsl(229, 7%, 55%);
+  letter-spacing: 1px;
+}
+
+.left-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;     
+  right: 0;     
+  border-width: 15px 15px 0 0;
+  border-style: solid;
+  border-color: #ffffff transparent transparent transparent;
+}
+.attribution {
+  position: absolute;
+  bottom: 10px;        
+  left: 50%;           
+  transform: translateX(-50%);
+  font-size: 11px;
+  text-align: center;
+  color: hsl(243, 100%, 93%);
+}
+.attribution a {
+  color: hsl(228, 45%, 44%);
+  text-decoration: none;
+}
+
+.attribution a:hover {
+  text-decoration: underline;
+}
+
+
+
+@media (max-width: 768px) {
+  body {
+    background-image:url(images/bg-mobile.png);
+    background-repeat: no-repeat;
+    background-position:bottom;
+    background-size: 100%;
+    padding: 24px 16px;
+  }
+  .container {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 90%;
+    max-width: 350px;
+  }
+  .card-fylo,
+  .storage-card{
+    width: 95%;            
+    max-width: 350px;       
+    box-sizing: border-box;
+    margin:0;
+  }
+  .left-bubble{
+    left:50%;
+    right: auto;
+    transform:translate(-50%);
+    top:auto;
+    bottom:-35px;
+  }
+  .left-bubble::after{
+    display:none;
+  }
+}
